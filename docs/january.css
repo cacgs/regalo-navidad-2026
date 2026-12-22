@@ -1,0 +1,59 @@
+/* New Year reports and their five replayable challenges. */
+.art.january{aspect-ratio:3/2}
+.january>div{inset:0;background-image:none;background-repeat:no-repeat}
+.tile .january{aspect-ratio:1.4}
+#play{position:relative}
+#play [hidden],#play:not(.away) .resumeMatch{display:none}
+#play.away>:not(.resumeMatch){visibility:hidden}
+.resumeMatch{position:absolute;inset:0;margin:auto;width:80%;height:52px}
+#play .coach{font-size:.96rem;line-height:1.35;margin:10px 0}
+#play .readout{color:var(--sky);font-weight:700;font-size:.95rem;min-height:1.55em;text-align:center;margin:8px 0}
+#play .verdict{pointer-events:none;z-index:4;font-size:clamp(1.45rem,6.6vw,2rem)}
+.retry{height:clamp(212px,42dvh,410px)}
+.retry .aim{pointer-events:none;z-index:3}
+.retry .shot{z-index:2;width:12%;pointer-events:none}
+.retry .wall{height:14%;gap:0;z-index:1}
+.retry .wall svg{width:33.33%;height:100%}
+.shadowWall{position:absolute;width:41%;height:2%;border-radius:50%;background:#042c3199;translate:-50% -50%}
+.power,.clock{height:12px;border-radius:20px;margin-top:12px;background:#1f355a;position:relative}
+.power{background:linear-gradient(90deg,#ffb842 33%,#19be92 33% 83%,#ef3359 83%)}
+.power i{position:absolute;top:-5px;height:22px;width:7px;translate:-50%;background:white;box-shadow:0 0 0 2px #071432;border-radius:4px}
+.clock i{display:block;border-radius:20px;background:#6cdeff;height:100%;width:0}
+.power + .readout{font-variant-numeric:tabular-nums}
+.two.field{height:min(53dvh,490px);background:linear-gradient(#071c32aa,#061738cd),repeating-linear-gradient(90deg,#198d59 0 10%,#168659 10% 20%)}
+.two:before{content:'';position:absolute;inset:0 50% 0 auto;border-right:2px dashed #fff3}
+.floor{position:absolute;inset:96% 0 0;background:repeating-linear-gradient(115deg,#cd3150 0 10px,#7d213b 10px 20px);border-top:2px solid #ff8394}
+.two button{width:clamp(54px,21%,88px);border-radius:18%;filter:drop-shadow(0 6px 6px #0006)}
+.two button svg{width:86%;height:86%}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,43dvh);margin:auto}
+.lights button{border:2px solid #305175;border-radius:16%;background:radial-gradient(#1b385c 40%,#102445 42%);aspect-ratio:1;font-size:clamp(2rem,7dvh,3rem);touch-action:none}
+.lights .green,.lights .red{background:#45efac;color:#082338;box-shadow:0 0 20px #20ff9644;border-color:#96ffd2}
+.lights .red{background:#fc4164;color:white;border-color:#ffa0ad;box-shadow:0 0 20px #ff204444}
+.medical{background:#092941;border-radius:10px;border-top:3px solid #54f5ce;padding:9px 14px}
+.medical div{display:flex;justify-content:space-between;padding:6px 0;gap:8px}
+.medical b{color:#65f3ce;text-align:right}
+.passField{height:clamp(315px,58dvh,550px);border:2px solid #95d7c6;cursor:auto;background:repeating-linear-gradient(#107951 0% 10%,#13865b 10% 20%)}
+.passField:before,.passField .circle,.passField .area{content:'';position:absolute;border:2px solid #effff677;pointer-events:none}
+.passField:before{top:50%;left:0;right:0;border-bottom:0}
+.passField .circle{border-radius:50%;width:32%;aspect-ratio:1;top:50%;left:50%;translate:-50% -50%}
+.passField .area{top:-2px;bottom:79%;width:80%;left:10%}
+.passField .passNet{left:50%;width:56%;top:6.5%;height:13%;aspect-ratio:auto;border:3px solid white;border-bottom:0;background:repeating-linear-gradient(90deg,#fffa 0 1px,transparent 1px 9%),repeating-linear-gradient(#fffa 0 1px,transparent 1px 20%),#143b51}
+.passField .open{border-color:var(--gold);box-shadow:0 0 16px #fc3;background-color:#714c14}
+.passKeeper,.passField .unit,.soccer{position:absolute;translate:-50% -50%;width:clamp(32px,11%,54px);aspect-ratio:1;pointer-events:none}
+.passField .shirt{width:clamp(44px,14%,64px);padding:5px;border:2px solid transparent;border-radius:50%;opacity:.48}
+.passField .owner{opacity:1}
+.passField .available{border-color:#ffe152;box-shadow:0 0 0 4px #ffe15244;opacity:1;pointer-events:auto;background:#103857}
+.passField .soccer{width:6.7%;z-index:2}
+.passField .elf{filter:drop-shadow(0 2px 2px #063324);background:#14384580;border-radius:50%}
+@media(max-width:500px){
+ .tile .january{aspect-ratio:1.25}
+ .playing:has(.coach) h2{font-size:1.15rem}
+ .playing:has(.coach) .score{font-size:.91rem;margin:6px 0}
+}
+@media(max-height:700px){
+ #play .coach,#play .readout{font-size:.86rem;margin:5px 0}
+ .playing:has(.coach) .pad{padding:10px 12px}
+ .playing:has(.coach) h2{margin:4px 0}
+ .retry{height:39dvh}
+ .passField{height:54dvh}
+}

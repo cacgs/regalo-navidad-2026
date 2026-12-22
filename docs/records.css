@@ -1,0 +1,50 @@
+.recordMatch,.recordChapter{
+ background:linear-gradient(125deg,var(--ink),#0b1936 115%);border:1px solid #ffffff36;border-radius:14px
+}
+.recordMatch{text-align:center;padding:15px 12px}
+.recordMatch small{color:#e1eeff;font-size:.81rem;letter-spacing:.25px}
+.recordMatch h3{margin:2px 0 13px;font-size:1.35rem}
+.recordPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recordCard{display:grid;justify-items:center;align-items:center;grid-template-rows:clamp(54px,10dvh,85px) auto auto;padding:10px 5px 5px;line-height:1.15;background:#07163199;border-radius:9px;border:1px solid #fefeff26}
+.recordCard:last-child{border-color:var(--gold);background:#121839a8}
+.recordCard b{display:grid;align-items:center;min-height:2.5em;margin-top:3px;font-size:1rem;overflow-wrap:anywhere}
+.recordCard strong{font:900 2.45rem/1.2 Consolas,monospace;color:var(--gold)}
+.recordFace{display:block;position:relative;width:100%;height:100%;overflow:hidden}
+.recordFace .footballer{height:94%}
+.recordCard .sprite{width:75%;height:80%}
+#play .recordCard .art{width:auto;height:100%;max-width:100%;aspect-ratio:3/2;border-radius:6px}
+.recordFlag{font-size:2.35rem;line-height:1}
+.recordPrompt,.recordAnswer{text-align:center}
+.recordAnswer p{margin:5px 0}
+#play .recordMatch~.opts .option{font-size:1.16rem}
+.library .section{flex-wrap:wrap}
+.library .primary{padding:0 12px}
+.library .alt{padding:0 10px}
+.bookBadges span{display:inline-flex;align-items:center;gap:6px;margin:2px 8px 2px 0;font-size:.9rem;color:var(--gold)}
+.bookBadges .sprite{width:17px}
+.records .link{min-height:40px}
+.recordChapter{display:flex;width:100%;text-align:left;gap:12px;padding:13px 10px;margin-bottom:8px;line-height:1.3}
+.recordChapter span{flex:1}
+.recordChapter b{font-size:.92rem;color:var(--gold)}
+.recordChapter small{color:var(--gold);display:block;text-transform:none;letter-spacing:0;margin-top:6px}
+.recordChapter progress{display:block;width:100%;height:8px;accent-color:#58e6b4;margin-top:6px}
+.recordChapter .sprite{width:30px;height:30px}
+.records>details{margin-top:12px}
+.records summary{cursor:pointer}
+.records>details>summary{font-weight:bold;padding:11px 12px;background:var(--ink);border-radius:8px}
+.recordRow summary,.recordRow.missing{display:flex;align-items:center;gap:9px;padding:8px 4px;min-height:50px;border-bottom:1px solid #ffffff24}
+.records .recordRow p{margin:7px 4px;font-size:.94rem}
+.recordRow summary::after{content:'+';color:var(--sky)}
+.recordRow[open] summary::after{content:'−'}
+.recordRow b{flex:1;font-size:.95rem}
+.recordRow strong{color:var(--gold);font:800 1.24rem monospace}
+.recordRow.missing,.recordRow.missing strong{color:#a7bad6}
+.recordRow .sprite,.recordRow .recordFlag,.recordRow .recordFace{width:34px;height:33px;font-size:1.5rem;line-height:33px}
+.recordRow.missing .sprite{padding:6px}
+@media(max-width:410px){
+ .recordCard b{font-size:.92rem}
+ .recordMatch{padding:11px 8px}
+ .recordPair{gap:7px}
+ .records .recordChapter{font-size:.93rem}
+ .library button{font-size:.9rem}
+}
