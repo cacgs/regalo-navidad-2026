@@ -1,5 +1,18 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#060e22;--line:#25395f;--muted:#a9bddb;--gold:#ffda4b;--panel:#101e3a;--sky:#7cd8ff}
+.savePanel{margin-top:24px;padding:clamp(16px,3vw,26px);border:1px solid #365d81;border-radius:16px;background:linear-gradient(125deg,#142c53,#0c1833)}
+.savePanel p{max-width:60ch;margin:10px 0}
+.savePanel .saveStatus,#backupNotice{color:#8ef0c2}
+.savePanel .saveActions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;max-width:540px}
+.savePanel .saveActions button{flex:1 1 200px}
+.savePanel #loadProgress[hidden]{display:none}
+.savePanel #copyDate,.savePanel small{display:block;color:#bbcbe1;font-size:.86rem;text-transform:none;letter-spacing:normal}
+.savePanel .link{min-height:44px;text-align:left}
+.backupPreview table{border-collapse:collapse;width:100%;font-size:clamp(.8rem,3.8vw,1rem);font-variant-numeric:tabular-nums}
+.backupPreview th,.backupPreview td{text-align:right;padding:8px 3px;border-bottom:1px solid #31486a}
+.backupPreview th:first-child{text-align:left}
+.backupPreview tr>:last-child{color:var(--gold);font-weight:bold;background:#21385a;padding-right:6px}
+.backupPreview #restoreError{color:#ffb5a6}
 body{margin:0;background:radial-gradient(ellipse at 50% 230px,#102451,transparent 71%),var(--bg);color:#f6f9ff;min-height:100vh;font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
 button,input,select{font:inherit;color:inherit}button{background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.62;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #6befff;outline-offset:3px}button:active:not(:disabled){scale:.98}

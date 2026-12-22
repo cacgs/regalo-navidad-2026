@@ -5,13 +5,20 @@ const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
 const current=(now=Date.now())=>clamp(1+Math.floor((now-Date.UTC(2026,11,25,5))/86400000),0,14);
 const defaultName='Jorge Andrés';
 let day=current(),tab='inicio',saveKey='navidadFC26',state={read:[],scores:{},played:{},name:defaultName,won:false};
-try{Object.assign(state,JSON.parse(localStorage.getItem(saveKey)||'{}'))}catch{}
+let lastStored=null,storageOk=true;
+try{lastStored=localStorage.getItem(saveKey);Object.assign(state,JSON.parse(lastStored||'{}'))}catch{storageOk=false}
 if(!state.name||/^(?:el\s+)?10$/i.test(state.name))state.name=defaultName;
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let timer,ac,music,enabled=false,stopGame=()=>{};
 function toast(s){$('#toast').textContent=s;$('#toast').className='show';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',3200)}
-function save(){try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{toast('El navegador no pudo guardar el avance.')}points()}
-const xp=()=>state.read.length*20+Object.values(state.scores).reduce((a,b)=>a+b,0);
+function save(){
+ delete state.beforeRestore;
+ try{
+   const raw=JSON.stringify(state);localStorage.setItem(saveKey,raw);lastStored=raw;storageOk=true
+ }catch{storageOk=false;toast('El navegador no pudo guardar el avance.')}
+ points()
+}
+const xp=(s=state)=>s.read.length*20+Object.values(s.scores).reduce((a,b)=>a+b,0);
 function points(){$('#points').innerHTML=sprite('star')+xp()+' XP'}
 function beep(n=660,t=.1,delay=0,vol=.04){
  if(!enabled)return;
@@ -112,9 +119,9 @@ function album(){
  ${shelf(1)}${shelf(3)}${recordProgress()}
  <div class="section">${headline('Logros','star')}<b>${l.filter(a=>a[0]).length} / ${l.length}</b></div>
  <div class="archive">${l.map(([yes,t])=>`<div class="panel">${sprite(yes?'cup':'lock')}${t}</div>`).join('')}</div>
- <p>Este navegador guarda tus cartas, puntos y récords en este dispositivo.</p>`
+ ${backups.panel()}`
 }
-function awards(){return [[state.read.length,'Leer el primer informe'],[state.scores[0]>=60,'Marcar tres penales'],[state.scores[2]>=50,'Hacer diez dominadas'],[state.scores[3]===100,'Acertar todos los estadios de una partida'],[state.read.length===15,'Leer todo el archivo'],[state.won,'Ganar la Copa Navidad']]}
+function awards(s=state){return [[s.read.length,'Leer el primer informe'],[s.scores[0]>=60,'Marcar tres penales'],[s.scores[2]>=50,'Hacer diez dominadas'],[s.scores[3]===100,'Acertar todos los estadios de una partida'],[s.read.length===15,'Leer todo el archivo'],[s.won,'Ganar la Copa Navidad']]}
 function render(){
  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':''}>${icon(k)}${v}</button>`).join('');
  app.innerHTML=tab==='inicio'?home():tab==='viaje'?journey():tab==='album'?album():`<div class="section">${headline('Juegos','pad')}</div><p>${day<14?'Juega los retos abiertos cuantas veces quieras. Las fechas indican cuándo se habilitan los demás.':'Ya puedes jugar los 13 retos. ¡Mejora tus récords!'}</p>${tiles()}<p>En ¿Más o menos? cada dato corresponde al torneo y la fecha que aparecen en la pregunta. Encuentra las fuentes de tus fichas en Mi álbum.</p>`
@@ -148,6 +155,7 @@ document.addEventListener('click',e=>{
  if('info'in d)inspectSticker(d.info);
  if('library'in d)openRecords();
  if('chapter'in d)openChapter(+d.chapter);
+ if('backup'in d)backups.action(d.backup);
  if('turn'in d)turnPage(+d.turn,+d.step);
  if('name'in d){openBox(`<form class="pad"><h2 id="modalTitle">Tu carta del Tolima</h2><label>Nombre o apodo<input maxlength="18" required value="${esc(state.name)}"></label><button class="primary wide">Guardar</button></form>`);$('form').onsubmit=e=>{e.preventDefault();state.name=$('input').value.trim()||defaultName;save();modal.close()}}
 });
